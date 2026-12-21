@@ -9,6 +9,8 @@
 
 ## [Unreleased]
 
+## [0.0.15] — 2026-12-21
+
 ### Added
 
 - **앱 아이콘 전환(`@bsky.app/expo-dynamic-app-icon` 2.0.0).** 후보는 `src/constants/app-icons.ts` 한 곳에서 정하고(비우면 꺼진다)
@@ -416,7 +418,8 @@ Team ID)로 `env-candidates.ts` 를 치환하고 216파일을 초기 커밋한�
 
 ---
 
-[unreleased]: https://github.com/LESANF/react-native-template-lesa/compare/v0.0.13...HEAD
+[unreleased]: https://github.com/LESANF/react-native-template-lesa/compare/v0.0.15...HEAD
+[0.0.15]: https://github.com/LESANF/react-native-template-lesa/compare/v0.0.14...v0.0.15
 [0.0.14]: https://github.com/LESANF/react-native-template-lesa/compare/v0.0.13...v0.0.14
 [0.0.13]: https://github.com/LESANF/react-native-template-lesa/compare/v0.0.12...v0.0.13
 [0.0.12]: https://github.com/LESANF/react-native-template-lesa/compare/v0.0.11...v0.0.12
