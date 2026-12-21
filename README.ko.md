@@ -158,7 +158,7 @@ pnpm android:release          # expo run:android --variant release
 
 ```bash
 CI=true pnpm run check-all     # lint → type-check → test
-pnpm doctor
+pnpm run doctor
 ```
 
 ## 구조

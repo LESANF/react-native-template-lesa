@@ -10,3 +10,6 @@ allowBuilds:
   aws-sdk: false # @hot-updater/aws의 전이 의존. postinstall은 node 버전 경고 출력만 — 불필요
   '@firebase/util': false # RNFB 전이 의존. postinstall은 웹 전용 __FIREBASE_DEFAULTS__ 파일 생성 — RN 미사용
   protobufjs: false # RNFB 전이 의존. postinstall은 CLI 스캐폴딩만 — 런타임 무관
+# 2026-12-20 배포라 pnpm 릴리즈 나이 가드(1일)에 걸린다 — 이 버전 하나만 예외. 0.0.16 에서 지운다.
+minimumReleaseAgeExclude:
+  - '@bsky.app/expo-dynamic-app-icon@2.0.0'

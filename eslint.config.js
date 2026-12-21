@@ -173,6 +173,26 @@ module.exports = defineConfig([
     },
   },
 
+  // tv 는 병합기 설정이 든 `@/styles/tv` 로만. 위 warn 들과 severity 가 달라 TS 쪽 키를 쓴다 — 이 키를 쓰는 블록은 여기뿐이다.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/styles/tv.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^tailwind-variants(/|$)',
+              message:
+                "tv 는 '@/styles/tv' 에서 가져옵니다 — 타이포 유틸·크기 토큰이 병합기에 등록돼 있습니다(docs/ui.md).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // ── 색 가드레일 — docs/colors-in-js.md. 같은 키를 쓰는 좁은 블록 둘이 예외를 덮어쓴다.
   {
     files: ['src/**/*.{ts,tsx}'],

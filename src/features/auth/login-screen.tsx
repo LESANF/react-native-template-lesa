@@ -22,25 +22,29 @@ export function LoginScreen() {
   };
 
   return (
-    <InsetView className="flex-1 gap-4 bg-background p-4">
+    <InsetView className="flex-1 bg-background">
       <ScreenSystemBars />
-      <Text variant="heading-lg">로그인</Text>
-      <Text color="muted">
-        자리표시 화면입니다. 실제 로그인 UI 로 교체하고, 성공하면 `signIn(tokens)` 를 부르세요 —
-        보류된 딥링크가 이어서 재생됩니다.
-      </Text>
+      <View className="flex-1 gap-4 p-4">
+        <Text variant="heading-lg">로그인</Text>
+        <Text color="muted">
+          자리표시 화면입니다. 실제 로그인 UI 로 교체하고, 성공하면 `signIn(tokens)` 를 부르세요 —
+          보류된 딥링크가 이어서 재생됩니다.
+        </Text>
 
-      {__DEV__ ? (
-        <Button
-          onPress={() => signIn({ accessToken: 'dev-access-token', refreshToken: 'dev-refresh' })}>
-          개발용 로그인 (dev 빌드에서만 보입니다)
-        </Button>
-      ) : null}
+        {__DEV__ ? (
+          <Button
+            onPress={() =>
+              signIn({ accessToken: 'dev-access-token', refreshToken: 'dev-refresh' })
+            }>
+            개발용 로그인 (dev 빌드에서만 보입니다)
+          </Button>
+        ) : null}
 
-      <View className="flex-1 justify-end">
-        <Button variant="secondary" onPress={cancel}>
-          돌아가기
-        </Button>
+        <View className="flex-1 justify-end">
+          <Button variant="secondary" onPress={cancel}>
+            돌아가기
+          </Button>
+        </View>
       </View>
     </InsetView>
   );

@@ -23,6 +23,12 @@ const COLOR_SOURCE = `import { Uniwind, useCSSVariable } from 'uniwind';
 export const probe = [useCSSVariable, Uniwind.getCSSVariable('--color-red'), '#de141f'];
 `;
 
+const TV_SOURCE = `import { tv } from 'tailwind-variants';
+import { createTV } from 'tailwind-variants/config';
+export const probe = [tv, createTV];
+`;
+const TV_LAYERS = [...FIXTURE_DIRS, 'components/ui'];
+
 type Message = { ruleId: string | null; severity: number; message: string };
 const results: Record<string, Message[]> = {};
 
@@ -45,6 +51,8 @@ beforeAll(() => {
   for (const layer of FIXTURE_DIRS) results[layer] = lint(fileFor(layer), SOURCE);
   results.color = lint(fileFor('features'), COLOR_SOURCE);
   results.colorsFile = lint(path.join('src', 'lib', 'theme', 'use-colors.ts'), COLOR_SOURCE);
+  for (const layer of TV_LAYERS) results[`tv:${layer}`] = lint(fileFor(layer), TV_SOURCE);
+  results.tvFile = lint(path.join('src', 'styles', 'tv.ts'), TV_SOURCE);
 });
 
 const providersError = (layer: string) =>
@@ -97,5 +105,18 @@ describe('색 가드레일', () => {
     expect(messages).not.toContain('로 읽습니다');
     expect(messages).toContain('hex 색을 직접');
     expect(messages).toContain('테마 전환을 따라가지 않습니다');
+  });
+});
+
+describe('tv 가드', () => {
+  const tvErrors = (key: string) =>
+    (results[key] ?? []).filter(m => m.severity === 2 && m.message.includes("'@/styles/tv'"));
+
+  it.each(TV_LAYERS)('%s 에서 tailwind-variants 직접 import 는 error 다', layer => {
+    expect(tvErrors(`tv:${layer}`)).toHaveLength(2);
+  });
+
+  it('styles/tv.ts 만 tailwind-variants 를 쓸 수 있다', () => {
+    expect(tvErrors('tvFile')).toHaveLength(0);
   });
 });

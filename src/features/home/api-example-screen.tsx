@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from 'react';
 
 import { useCreateExamplePostMutation } from '@/api/example/mutations';
 import { useExampleTodoQuery, useExampleTodoSuspenseQuery } from '@/api/example/queries';
-import { ActivityIndicator, Button, ScrollView, Text, View } from '@/components/ui';
+import { ActivityIndicator, Button, InsetView, ScrollView, Text, View } from '@/components/ui';
 
 function Section({ title, children }: { readonly title: string; readonly children: ReactNode }) {
   return (
@@ -75,22 +75,24 @@ function MutationExample() {
 
 export function ApiExampleScreen() {
   return (
-    <ScrollView className="bg-background" contentContainerClassName="gap-4 p-4">
-      <Text variant="display">Data Layer</Text>
+    <InsetView className="flex-1 bg-background">
+      <ScrollView className="bg-background" contentContainerClassName="gap-4 p-4">
+        <Text variant="display">Data Layer</Text>
 
-      <Section title="Regular query">
-        <RegularQueryExample />
-      </Section>
+        <Section title="Regular query">
+          <RegularQueryExample />
+        </Section>
 
-      <Section title="Suspense query">
-        <Suspense fallback={<QuerySkeleton />}>
-          <SuspenseQueryExample />
-        </Suspense>
-      </Section>
+        <Section title="Suspense query">
+          <Suspense fallback={<QuerySkeleton />}>
+            <SuspenseQueryExample />
+          </Suspense>
+        </Section>
 
-      <Section title="Mutation">
-        <MutationExample />
-      </Section>
-    </ScrollView>
+        <Section title="Mutation">
+          <MutationExample />
+        </Section>
+      </ScrollView>
+    </InsetView>
   );
 }

@@ -9,17 +9,53 @@
 
 ## [Unreleased]
 
+### Added
+
+- **앱 아이콘 전환(`@bsky.app/expo-dynamic-app-icon` 2.0.0).** 후보는 `src/constants/app-icons.ts` 한 곳에서 정하고(비우면 꺼진다)
+  SETTINGS 탭에서 고른다. 자리표시 아이콘 `dark` · `mono` 를 넣었다. Android 런처 필터가 `activity-alias` 로 옮겨진다 — `docs/config.md`
+
+### Fixed
+
+- **`<Text>` 에 색을 주면 타이포가 사라지던 문제.** 클래스 병합기가 자체 타이포 이름(`text-body`·`text-heading-*`·`text-size-*`)을
+  색으로 분류해 `text-<color>` 와 만나면 하나를 버렸다 — `<Text color="muted">` 는 크기·굵기를, 기본 `<Text>` 는 `text-foreground` 를,
+  `Input` 은 `text-size-md` 를 잃었다(조합 4,072개 중 483개, 0.0.1 부터). 이름을 병합기에 등록한 `tv` 를 `src/styles/tv.ts` 에 두고
+  컴포넌트가 그것만 쓴다. `tailwind-variants` 직접 import 는 ESLint error 고, `tv.test.ts` 가 CSS 의 이름과 등록을 대조한다.
+  **글자 크기가 바뀐다** — 색을 준 텍스트가 RN 기본 14 에서 지정한 크기(`body` 16 등)로, 입력 글자가 16 으로 돌아온다 — `docs/ui.md`
+- **모든 화면의 루트를 `InsetView` 로.** 탭·스택 예제 화면이 safe area 를 처리하지 않아 내용이 상태바에 겹쳤다.
+  탭 안은 `edges={['top', 'left', 'right']}`, 루트 스택은 네 변, `ButtonDock` 화면은 하단을 dock 에 맡긴다.
+  화면 여백은 `InsetView` 안쪽 뷰에 준다(인라인 inset 이 같은 변의 `p-4` 를 덮는다) — `docs/ui.md`
+
 ### Changed
 
 - **시스템 바를 `expo-status-bar` + `expo-navigation-bar` 로.** `react-native-edge-to-edge` 가 폐기됐다(RN 0.86+ 가 edge-to-edge 를
   내장, Expo 가 `edgeToEdgeEnabled=true` 와 `Theme.EdgeToEdge` 를 prebuild 에서 쓴다). `ScreenSystemBars` 의 props(`style`·`hidden`)는
   그대로고 Android 내비게이션 바도 같은 `style` 을 따른다. 플러그인 옵션 `enforceNavigationBarContrast: false` 는
   `expo-navigation-bar` 의 `enforceContrast: false` 로, `expo.doctor` 의 Directory 예외는 지웠다
+- **SDK 58.1.4(`expo install --fix`).** expo 58.0.23 → 58.1.4, react-native 0.88.1 → 0.88.2, expo-router 58.0.30 → 58.1.1,
+  react-native-screens 4.30.1 → 4.31.0, react-native-worklets 0.13.0 → 0.13.3, expo-web-browser 58.0.7 → 58.1.0,
+  expo-dev-client 58.0.18 → 58.0.23 외 11개(expo-\*·@expo/metro-runtime·jest-expo). Metro 가 0.88.2 로 올라갔지만 Expo 기본 설정이
+  패키지 해석 변경을 opt-out 해 `metro.config.js` 는 그대로다. SDK 59 는 2026-12-21 기준 베타라 올리지 않았다
+- **서드파티 minor/patch.** RNFB 27.1.0 → 27.2.0, uniwind 1.13.0 → 1.14.1, zustand 5.0.16 → 5.1.0,
+  @tanstack/react-query 5.104.5 → 5.108.9, axios 1.20.0 → 1.22.0, react-native-notify-kit 10.9.1 → 10.11.0,
+  react-native-permissions 5.6.3 → 5.7.1, tailwindcss 4.3.3 → 4.3.5, prettier 3.9.10 → 3.10.3 외 9개
+- **hot-updater 1.1.8 → 1.2.9.** CLI · SDK · provider 패키지를 같이 올린다. **서버는 DB 마이그레이션과 재배포를 연달아 한다** —
+  `hot-updater init` 으로 만든 배포는 `npx hot-updater init --provider <provider> --from-env-file .env.hotupdater` 를 다시 돌리고,
+  자체 서버는 배포할 때 `npx hot-updater db migrate <서버 엔트리>` 를 돌린다. 없어진 명령: `keys generate` · `doctor --fix` ·
+  `build:*` / `run:*`. raw Insights 보존 기본값이 90일 → 30일로 줄었다(1.2.8). `hot-updater.config.ts` 는 그대로다
+- **i18next 26 → 27 · react-i18next 17 → 18.** `fallbackLng` 와 `keySeparator: false` 를 이미 명시하고 있어 코드 변경이 없다
+- **tailwind-variants 3 → 4.** 병합 테이블을 내장해 `tailwind-merge` 를 의존성에서 뺐다. 템플릿의 변형 조합 4,072개에서 v3 와 클래스 출력이 같다
+- 올리지 않은 것 — `eslint` 10(`eslint-config-expo@58` 이 끌고 오는 `eslint-plugin-import`·`eslint-plugin-react` 의 peer 가 9 까지) ·
+  `typescript` 7(Expo 가 `~6.0.3` 고정) · `@bacons/apple-targets` 5.0.0(0.0.14 와 같은 이유)
 
 ### Removed
 
 - **임시 RN Maven 미러(0.0.14)** — `repo.reactnative.dev` 프록시가 복구돼(2026-11-11 측정 3.2–3.8 MB/s, 0.0.14 때 100–200 KB/s)
   `prebuild` 스크립트의 `ENTERPRISE_REPOSITORY`, `plugins/with-rn-maven-mirror.ts`, `with-plugin.ts` 의 한 줄, README 상단 경고를 지웠다
+
+### Docs
+
+- **`pnpm doctor` → `pnpm run doctor`.** `pnpm doctor` 는 pnpm 내장 진단 명령이라 expo-doctor 가 돌지 않는다(pnpm 12.29 에서 확인). CI 는 처음부터
+  `pnpm run doctor` 였다 — README·AGENTS·`docs/config.md` 표기만 고쳤다
 
 ## [0.0.14] — 2026-11-09
 

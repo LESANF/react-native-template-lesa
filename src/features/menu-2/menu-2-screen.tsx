@@ -13,7 +13,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { Button, ScreenSystemBars, ScrollView, Text, View } from '@/components/ui';
+import { Button, InsetView, ScreenSystemBars, ScrollView, Text, View } from '@/components/ui';
 
 const TRACK_WIDTH = 240;
 const KNOB_SIZE = 44;
@@ -154,7 +154,7 @@ function DerivedReactionExample() {
 
 export function Menu2Screen() {
   return (
-    <>
+    <InsetView className="flex-1 bg-background" edges={['top', 'left', 'right']}>
       <ScreenSystemBars style="light" />
 
       <ScrollView className="bg-background" contentContainerClassName="gap-4 p-4">
@@ -167,7 +167,7 @@ export function Menu2Screen() {
         <RepeatWorkletExample />
         <DerivedReactionExample />
       </ScrollView>
-    </>
+    </InsetView>
   );
 }
 
