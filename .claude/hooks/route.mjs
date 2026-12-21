@@ -90,7 +90,7 @@ const ROUTES = [
   },
   {
     re: /safe\s*area|인셋|inset|노치|notch|SafeAreaView|하단\s*여백/i,
-    say: "safe area → `InsetView`(components/ui). 네이티브 `SafeAreaView` 는 쓰지 않는다. 탭 안 화면은 `edges={['top']}` 만 — `docs/ui.md`.",
+    say: "safe area → `InsetView`(components/ui). 네이티브 `SafeAreaView` 는 쓰지 않는다. 탭 안 화면은 `edges={['top', 'left', 'right']}` — `docs/ui.md`.",
   },
   {
     re: /prebuild|app\.config|config\s*plugin|네이티브\s*(설정|수정)|entitlement|Info\.plist|build\.gradle|Podfile/i,

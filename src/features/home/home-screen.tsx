@@ -10,6 +10,7 @@ import {
   Dimmed,
   Image,
   Input,
+  InsetView,
   Pressable,
   popup,
   ScrollView,
@@ -41,7 +42,7 @@ export function HomeScreen() {
   const [dimmedExample, setDimmedExample] = useState<DimmedExampleState | null>(null);
 
   return (
-    <View className="flex-1 bg-background">
+    <InsetView className="flex-1 bg-background" edges={['top', 'left', 'right']}>
       <ScrollView className="bg-background" contentContainerClassName="gap-4 p-4">
         <Text variant="display">Components</Text>
 
@@ -274,6 +275,6 @@ export function HomeScreen() {
         </Section>
       </ScrollView>
       {dimmedExample && <Dimmed {...dimmedExample} onPress={() => setDimmedExample(null)} />}
-    </View>
+    </InsetView>
   );
 }

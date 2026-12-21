@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
 
-import { Button, ButtonDock, ScrollView, Text, View } from '@/components/ui';
+import { Button, ButtonDock, InsetView, ScrollView, Text, View } from '@/components/ui';
 
 export function ButtonDockExampleScreen() {
   return (
-    <View className="flex-1 bg-background">
+    // 하단 inset 은 ButtonDock 이 직접 먹는다.
+    <InsetView className="flex-1 bg-background" edges={['top', 'left', 'right']}>
       <ScrollView className="flex-1" contentContainerClassName="gap-4 p-4 pb-40">
         <Button variant="ghost" size="sm" onPress={() => router.back()}>
           뒤로
@@ -46,6 +47,6 @@ export function ButtonDockExampleScreen() {
           </View>
         </ButtonDock>
       </View>
-    </View>
+    </InsetView>
   );
 }
