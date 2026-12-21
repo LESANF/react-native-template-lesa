@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { tv } from 'tailwind-variants';
+import { tv } from '@/styles/tv';
 
 import { toast, useOverlayStore } from '@/stores/overlay';
 

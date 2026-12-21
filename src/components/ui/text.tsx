@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text as RNText, type TextProps } from 'react-native';
-import { tv, type VariantProps } from 'tailwind-variants';
+import { tv, type VariantProps } from '@/styles/tv';
 
 const text = tv({
   base: 'text-foreground',

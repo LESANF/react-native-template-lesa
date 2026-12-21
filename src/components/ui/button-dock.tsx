@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { tv } from 'tailwind-variants';
+import { tv } from '@/styles/tv';
 
 const MIN_BOTTOM_PADDING = 16;
 

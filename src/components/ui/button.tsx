@@ -6,7 +6,7 @@ import {
   type GestureResponderEvent,
   type PressableProps,
 } from 'react-native';
-import { tv, type VariantProps } from 'tailwind-variants';
+import { tv, type VariantProps } from '@/styles/tv';
 
 import dotLoadingWhite from '@/assets/json/dot-loading-white.json';
 import { useColors } from '@/lib/theme/use-colors';
