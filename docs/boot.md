@@ -73,7 +73,7 @@ hot-updater.config.ts · scripts/ota-deploy.mjs CLI 전용(번들 밖). 배포 �
 
 ## 확정 결정
 
-- **OTA = hot-updater 1.1(v1, 자체 서버), expo-updates 아님.** v1 은 v0 서버와 호환되지 않는다 — 별도 엔드포인트·새 네이티브 빌드가 필요하다(hot-updater.dev `upgrade-to-v1`). 0.36 에서 올린 이유는 RN 0.88(Kotlin 2.2)에서 v0 Android 가 컴파일되지 않기 때문(v1.1.1 수정). 플러그인은 `@hot-updater/expo`, fingerprint 는 hot-updater 자체 스킴(`@expo/fingerprint` 의존 제거). KR/JP 모두 hot-updater + 자체 서버. `updateStrategy: 'fingerprint'`, 채널 `production` 고정 — 환경 분리는 서버 URL·버킷. 프리로더는 엔진을 모르고 `OtaAdapter`만 본다 → 엔진 교체는 `lib/ota/` 파일 하나.
+- **OTA = hot-updater 1.2(v1, 자체 서버), expo-updates 아님.** v1 은 v0 서버와 호환되지 않는다 — 별도 엔드포인트·새 네이티브 빌드가 필요하다(hot-updater.dev `upgrade-to-v1`). 0.36 에서 올린 이유는 RN 0.88(Kotlin 2.2)에서 v0 Android 가 컴파일되지 않기 때문(v1.1.1 수정). 플러그인은 `@hot-updater/expo`, fingerprint 는 hot-updater 자체 스킴(`@expo/fingerprint` 의존 제거). KR/JP 모두 hot-updater + 자체 서버. `updateStrategy: 'fingerprint'`, 채널 `production` 고정 — 환경 분리는 서버 URL·버킷. 프리로더는 엔진을 모르고 `OtaAdapter`만 본다 → 엔진 교체는 `lib/ota/` 파일 하나. 1.1 → 1.2 는 서버 DB 마이그레이션과 재배포를 연달아 해야 한다(2026-12-21, 1.2.9 — CHANGELOG).
 - **`Env.urls.ota`가 비면 OTA 전부 비활성.** init도 체크도 안 한다("주입=활성화"). 템플릿엔 서버가 없으니 기본이 비활성이 맞다.
 - **사용자 동의형 OTA.** 조용히 다음 부팅에 적용(expo-updates 기본)이 아니라 팝업 → 지금 업데이트 → reload. 두 앱 UX. 체크 실패는 failures에도 안 남기고 조용히 넘어간다 — OTA는 부팅을 막을 이유가 없다.
 - **프리로더는 KR 그대로.** 2026-09-03 사용자 지시("가볍지 않은 시스템, 그대로 이식")로 템플릿 재구현(선언형 스테이지·스테이지 타임아웃·OtaAdapter·콜백 주입 옵션)을 걷어내고 KR 파일을 옮겼다. 허용 변경은 Env 접근·auth `status`·강제 업데이트 API 스텁·popup.confirm 팝업·OTA URL 빈 값 가드뿐. KR 과 같은 알려진 성질: 스테이지 타임아웃 없음(서버 행이면 splash 대기 — 그래서 스테이지 안의 네트워크 호출은 자기 타임아웃을 가져야 한다. `getAppForceUpdate` 의 TODO 가 api client 를 쓰라고 하는 이유다), hideAsync 는 initializer finally + 두 팝업 유틸이 호출.

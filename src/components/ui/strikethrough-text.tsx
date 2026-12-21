@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { View } from 'react-native';
-import { tv } from 'tailwind-variants';
+import { tv } from '@/styles/tv';
 
 import { Text } from './text';
 

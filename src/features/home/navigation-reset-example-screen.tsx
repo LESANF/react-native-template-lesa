@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 
-import { Button, ScrollView, Text, View } from '@/components/ui';
+import { Button, InsetView, ScrollView, Text, View } from '@/components/ui';
 import { useNavigationReset } from '@/hooks/use-navigation-reset';
 
 type NavigationResetExampleParams = {
@@ -15,7 +15,7 @@ export function NavigationResetExampleScreen() {
   const resetNavigation = useNavigationReset();
 
   return (
-    <View className="flex-1 bg-background">
+    <InsetView className="flex-1 bg-background">
       <ScrollView className="flex-1" contentContainerClassName="gap-4 p-4">
         <Button
           variant="ghost"
@@ -37,6 +37,6 @@ export function NavigationResetExampleScreen() {
           <Text>count: {count ?? '-'}</Text>
         </View>
       </ScrollView>
-    </View>
+    </InsetView>
   );
 }

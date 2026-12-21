@@ -61,7 +61,7 @@ app.config.ts            파일 존재 → RNFB·notify-kit 플러그인·google
   아카이브(2026-04, 마지막 릴리스 2024-12) + SDK 54+ Android 빌드 이슈 + Expo 플러그인 부재다.
   notify-kit 은 같은 API 의 유지보수 fork 이고 FCM Mode 는 opt-in 이라 안 쓰면 그만이다.
   쓰는 것은 Android 채널 생성과 로컬/포그라운드 알림 표시뿐.
-- **RNFB 27.1.0 exact** — sub-package 가 app 을 exact peer-pin 한다. SDK 58 의 scene 기반 AppDelegate 에
+- **RNFB 27.2.0 exact** — sub-package 가 app 을 exact peer-pin 한다. SDK 58 의 scene 기반 AppDelegate 에
   `FirebaseApp.configure()` 를 넣는 플러그인은 27.0.0 부터다(26 은 앵커 `factory.startReactNative(` 를 못 찾고
   **조용히 건너뛴다** — 빌드는 되고 Firebase 가 초기화되지 않는다). Firebase 13 이 SPM 전용이라
   `useFrameworks: 'dynamic'` 이 따라온다 — `'static'`·`disableSPM`·`$RNFirebaseDisableSPM` 은 pod install 에서 throw.

@@ -4,6 +4,7 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 import { APP_ENV, Env } from './env';
 import { DEEP_LINK_HTTPS_HOSTS } from './src/constants/deep-link';
+import { APP_ICONS } from './src/constants/app-icons';
 
 import type { AppIconBadgeConfig } from 'app-icon-badge/types';
 
@@ -85,6 +86,10 @@ const PUSH_PLUGINS: NonNullable<ExpoConfig['plugins']> = pushEnabled
     ]
   : [];
 
+// 후보가 없으면 플러그인을 뺀다 — 넣으면 Android 런처 필터가 MainActivity 에서 alias 로 옮겨진다.
+const APP_ICON_PLUGINS: NonNullable<ExpoConfig['plugins']> =
+  Object.keys(APP_ICONS).length > 0 ? [['@bsky.app/expo-dynamic-app-icon', APP_ICONS]] : [];
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: Env.identity.name,
@@ -144,15 +149,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-image',
     'expo-web-browser',
     'expo-localization',
-    [
-      'react-native-edge-to-edge',
-      {
-        android: {
-          parentTheme: 'Default',
-          enforceNavigationBarContrast: false,
-        },
-      },
-    ],
+    // 내비게이션 바 반투명 스크림을 끈다 — 스타일은 ScreenSystemBars 가 화면마다 정한다.
+    ['expo-navigation-bar', { enforceContrast: false }],
     [
       'expo-splash-screen',
       {
@@ -174,6 +172,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // 자체 플러그인 — 폴더블 · release 서명 · 표시명.
     ['./plugins/with-plugin', { displayName: Env.identity.displayName }],
     ['app-icon-badge', appIconBadgeConfig],
+    ...APP_ICON_PLUGINS,
     // 어트리뷰션 SDK(선택) 자리. 접점은 lib/deep-link/attribution.ts.
     ...PUSH_PLUGINS,
   ],

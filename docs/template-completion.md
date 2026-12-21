@@ -142,6 +142,36 @@
 - [ ] 잘못된 응답(`parse` 실패)·네트워크 실패의 `ApiError.message` 표시 확인
 - [ ] 공개 요청에 Authorization이 붙지 않는지 확인
 
+### B4. 0.0.15 — SDK 58.1.4 · 의존성 갱신 (2026-12-21)
+
+iOS · Android 각각 본다.
+
+- [ ] 콜드 부팅(splash → 탭), 탭 전환, 스택 push/back · 모달
+- [ ] 딥링크 cold/warm — expo-router 58.0.35 가 native-intent 재작성 뒤 초기 라우트 처리를 바꿨다
+- [ ] 버튼 · 입력 · 토스트 · ButtonDock 모양과 다크모드(tailwind-variants 4)
+- [ ] 시스템 바 스타일 전환(#89 — `expo-status-bar` · `expo-navigation-bar`)
+- [ ] 키보드 회피, API 예제 화면, 텍스트 표시(i18next 27)
+
+### B5. 앱 아이콘 전환 (2026-12-21)
+
+- [ ] SETTINGS 탭 "앱 아이콘" 에 기본 · `dark` · `mono` 가 미리보기와 함께 보인다
+- [ ] iOS: 고르면 시스템 알림 뒤 홈 화면 아이콘이 바뀐다 — `mono`(Icon Composer `.icon`)도
+- [ ] Android: 고르고 홈으로 나가면 런처 아이콘이 바뀌고, 그 아이콘으로 앱이 다시 열린다
+- [ ] 아이콘을 바꾼 상태에서 딥링크 cold/warm 이 열린다
+- [ ] "기본" 으로 돌아간다. 앱을 다시 켜도 선택 표시(●)가 맞다
+
+### B6. 타이포 병합 · safe area (2026-12-21)
+
+코드 게이트: `check-all` 110 tests(등록 대조 `styles/tv.test.ts` · lint 가드 포함), 클래스 조합 4,072개 중 483개가 복구되고 빠진 것 0.
+
+- [ ] 색을 준 텍스트가 지정한 크기로 보인다 — HOME "Text" 섹션의 `muted`·`primary`·`destructive`, 각 화면의 회색 설명문(14 → 16)
+- [ ] SETTINGS 의 "테마" · "앱 아이콘" 제목이 굵은 18 로 보인다(`heading-sm` + `muted`)
+- [ ] 입력 글자가 16 이고 세로 정렬이 어긋나지 않는다(iOS · Android)
+- [ ] 다크모드에서 기본 `<Text>` 가 배경과 구분된다
+- [ ] 모든 화면의 내용이 상태바·다이내믹 아일랜드 아래에서 시작한다. 탭 전환·push 에서 덜컹거리지 않는다
+- [ ] ButtonDock 예제 · 로그인 화면의 하단 버튼이 홈 인디케이터와 겹치지 않고 이중 여백도 없다
+- [ ] HOME 의 Dimmed 가 상태바까지 덮는다
+
 ## C. 템플릿 마감
 
 ### C1. 스타터 화면 — 완료 (2026-09-03)
