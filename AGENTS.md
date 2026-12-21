@@ -137,6 +137,7 @@ Codex 는 프로젝트 훅을 **신뢰해야** 실행한다. 처음 열면 `/hoo
 | EAS                | `eas init` 또는 `app.config.ts` 의 두 줄                                                        |
 | 어트리뷰션 SDK     | `lib/deep-link/attribution.ts` 를 채운다(비면 no-op)                                            |
 | 유니버설 링크      | `constants/deep-link.ts` 의 `DEEP_LINK_HTTPS_HOSTS`                                             |
+| 앱 아이콘 전환     | `src/constants/app-icons.ts` 에 후보를 넣는다(자리표시 2개 포함). 비우면 플러그인이 빠진다      |
 | iOS NSE(리치 푸시) | 푸시가 켜진 상태에서 `targets/notification-service/` 가 있으면(기본 포함). 빼려면 폴더를 지운다 |
 
 ## 값은 한 파일에서만 바꾼다
@@ -204,7 +205,7 @@ OS Linking · 푸시 탭 · 인앱 · 어트리뷰션 SDK — 진입이 어디�
 - **릴리즈 뒤에는 `pnpm release:check` 를 돌린다.** 템플릿 태그·CLI `TEMPLATE_REF`·CLI
   태그·npm 네 군데를 같이 올려야 하고, 하나만 빠지면 `npx create-lesa-app` 이 옛 템플릿을
   조용히 준다. 실제로 매 릴리즈에서 하나씩 빠졌다.
-- **버전 판정 기준은 npm 최신이 아니라 Expo 다.** `pnpm doctor`(expo-doctor)와
+- **버전 판정 기준은 npm 최신이 아니라 Expo 다.** `pnpm run doctor`(expo-doctor)와
   `npx expo install --check` 가 통과하면 맞는 상태다. npm 에 더 높은 버전이 있어도
   SDK 가 고정한 것과 다르면 올리지 않는다 — RN·React 는 `bundledNativeModules.json`
   이 정한다. SDK 단위 업그레이드는 `upgrading-expo` 스킬로 한다.

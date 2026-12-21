@@ -9,7 +9,8 @@
 
 | 무엇이 있나                                                                      | 그 버전                           |
 | -------------------------------------------------------------------------------- | --------------------------------- |
-| `expo` 가 `~58` 이고 `patches/` 가 없다                                          | v0.0.14                           |
+| `expo` 가 `~58.1` 이다                                                           | v0.0.15                           |
+| `expo` 가 `~58.0` 이고 `patches/` 가 없다                                        | v0.0.14                           |
 | `expo` 가 `~58` 이고 `patches/react-native@0.88.0.patch` 가 있다                 | v0.0.13                           |
 | `patches/react-native@0.86.3.patch` 가 있다                                      | v0.0.12                           |
 | `semantic.css` 에 `@variant light` 가 있고 `src/lib/theme/use-colors.ts` 가 있다 | v0.0.11                           |
@@ -22,7 +23,40 @@
 
 ---
 
-## v0.0.14 에서 올리기 — 시스템 바 (Unreleased)
+## v0.0.14 에서 올리기 — SDK 58.1 · 타이포 병합 · 시스템 바 (Unreleased)
+
+```bash
+# 1. SDK 58.1 — latest 가 59 로 넘어가도 58 에 머물도록 버전을 적는다
+npx expo install expo@~58.1.4 && npx expo install --fix
+npx expo install --check                     # jest-expo 가 남으면 --fix 를 한 번 더
+
+# 2. 서드파티
+pnpm add @hot-updater/react-native@1.2.9
+pnpm add -D hot-updater@1.2.9 @hot-updater/{aws,expo,standalone}@1.2.9   # 서버 DB 마이그레이션 + 재배포를 같이 — CHANGELOG
+pnpm add --save-exact @react-native-firebase/app@27.2.0 @react-native-firebase/messaging@27.2.0
+pnpm add i18next@^27 react-i18next@^18       # fallbackLng 가 없으면 먼저 넣는다 — 27 은 기본값이 false 다
+pnpm add tailwind-variants@^4                # twMergeConfig 를 쓰면 import 를 tailwind-variants/config 로
+pnpm remove tailwind-merge                   # 코드에서 직접 import 하지 않을 때만
+
+# 3. 확인 — 네이티브가 바뀌어 OTA fingerprint 가 바뀐다(스토어 빌드 필요)
+pnpm run doctor && npx expo install --check && pnpm check-all
+```
+
+타이포 병합(0.0.1 부터 있던 버그 — `<Text color>` 가 크기·굵기를 잃는다):
+
+```bash
+#  src/styles/tv.ts · src/styles/tv.test.ts 를 템플릿에서 복사 — 타이포 유틸·토큰을 고쳤으면 tv.ts 의 이름도 맞춘다(테스트가 대조한다)
+#  src 의 `from 'tailwind-variants'` 를 전부 `from '@/styles/tv'` 로
+#  eslint.config.js 의 "tv 는 …" 블록을 복사(직접 import 를 error 로)
+pnpm check-all
+```
+
+**글자 크기가 달라진다.** 색을 준 `<Text>` 는 RN 기본 14 로, 입력은 `text-size-md` 없이 그려지고 있었다.
+그 상태에 맞춰 손본 여백·줄바꿈이 있으면 같이 본다 — `docs/ui.md` "클래스 병합".
+
+safe area — 화면 루트를 `InsetView` 로(규칙은 `docs/ui.md` "safe area"). 템플릿 화면을 그대로 쓰고 있지 않으면 건드릴 것이 없다.
+
+시스템 바(0.0.14 이후 바뀐 것):
 
 ```bash
 npx expo install expo-status-bar expo-navigation-bar

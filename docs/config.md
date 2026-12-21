@@ -10,6 +10,7 @@ env-candidates.ts   환경별 값(identity · urls · version) — 여기만 편
 env.ts              defineEnv 기계. 템플릿 소유, 수정 불필요
 .env / .env.example 빌드 타임 시크릿(APP_BUILD_ONLY_*). postinstall 이 자동 생성, 커밋 안 됨
 app.config.ts       위 값에서 네이티브 설정을 파생. 빌드 시크릿을 읽는 유일한 곳
+src/constants/app-icons.ts   런처 아이콘 후보 — 플러그인 설정과 SETTINGS 목록이 같이 읽는다
 plugins/
   with-plugin.ts        진입점(app.config 에 이것만 등록)
   with-android-plugin   폴더블 · release 서명(Gradle env) · app_name(표시명)
@@ -323,6 +324,24 @@ dev 번들이 들어가고**, `:186` 의 Release 분기도 건너뛴다. `XcodeB
 **release configuration 빌드에 네트워크 로거가 포함된다.** 스토어 빌드가 아니라 로컬 release
 스모크 테스트용이라 의도대로 둔다(2026-09-07 사용자 결정).
 
+### 앱 아이콘 전환 — `@bsky.app/expo-dynamic-app-icon` (2026-12-21)
+
+후보는 `src/constants/app-icons.ts` 한 곳에 둔다. `app.config.ts` 가 그 객체를 플러그인 설정으로 넘기고 SETTINGS 탭의
+"앱 아이콘" 섹션이 같은 객체에서 목록을 만든다. **비우면 플러그인이 빠지고 섹션이 숨는다.** 바꾼 뒤에는 prebuild 가 필요하다.
+
+- **입력.** iOS 는 1024×1024 PNG 또는 Icon Composer 파일(`.icon`, Xcode 26 이상). Android 는 정사각 PNG(legacy) 또는
+  adaptive 레이어(`foregroundImage`, 배경은 `backgroundImage` — 생략하면 흰색). 한쪽 플랫폼만 줘도 된다. 이름은 영문자로
+  시작하고 영문 · 숫자 · `_` 만 쓴다. `backgroundColor` 는 hex 라 `src/` 의 hex 금지 규칙에 걸린다.
+- **Android 는 런처 필터를 옮긴다.** `MAIN/LAUNCHER` 가 `MainActivity` 에서 아이콘마다 하나씩인 `activity-alias` 로 간다.
+  `MainActivity` 는 꺼지지 않아서 딥링크 필터와 `with-android-plugin` 이 넣는 `configChanges` · `resizeableActivity` 가 그대로 남는다.
+  앱을 연 아이콘을 바꾸는 경우 전환은 앱이 백그라운드로 갈 때 일어난다(Android 가 그 아이콘으로 연 화면을 닫기 때문).
+- **iOS 는 즉시 바뀌고 시스템 알림이 뜬다.** 미리보기(`AppIcon`)는 prebuild 가 `ictool` 로 그려 둔 그림이다.
+- **`2.0.0` exact 핀.** 2026-12-20 에 나온 전면 재작성판이고 Expo Modules API 2.0(베타) 위에 있다 — 올릴 때 변경 내역을 읽는다.
+- **`app-icon-badge` 배지는 기본 아이콘에만 붙는다.** 대체 아이콘에는 환경 배지가 없다.
+- 들어 있는 `dark` · `mono` 는 자리표시다. 기본 아이콘을 ImageMagick 으로 반전(`-negate`) · 무채색(`-modulate 100,0`) 변환했다.
+
+검증(2026-12-21): prebuild · iOS 시뮬 Debug · Android `assembleDebug` 통과. 전환 동작은 `docs/template-completion.md` B5.
+
 ## 릴리즈 (템플릿 자체 버전)
 
 버전이 두 곳에 있고 **뜻이 다르다**:
@@ -469,11 +488,11 @@ CLI 레포 경로는 형제 폴더가 기본이고 `$LESA_CLI_DIR` 로 바꾼다
 
 ## 검증 기준은 Expo 다
 
-npm 최신 버전이 기준이 아니다. **`pnpm doctor`(expo-doctor) 와 `npx expo install --check`
+npm 최신 버전이 기준이 아니다. **`pnpm run doctor`(expo-doctor) 와 `npx expo install --check`
 가 통과하면 맞는 상태다.**
 
 ```bash
-pnpm doctor                 # 18개 검사
+pnpm run doctor             # expo-doctor. `pnpm doctor` 는 pnpm 내장 명령이다
 npx expo install --check    # SDK 가 고정한 버전과 대조
 CI=true pnpm run check-all  # lint → tsc → test
 ```
@@ -482,6 +501,15 @@ npm 에 더 높은 버전이 있어도 SDK 가 고정한 것과 다르면 올리
 `react` 는 `expo/bundledNativeModules.json` 이 정한다 — SDK 57 은 `react-native 0.86.3` 이라
 0.87 로 손수 올리면 네이티브 코드젠·Podspec 이 expo 모듈들과 어긋난다. SDK 단위 업그레이드는
 `upgrading-expo` 스킬로 한다.
+
+npm 에 더 높은 버전이 있지만 올리지 않은 것(2026-12-21):
+
+| 패키지                        | 이유                                                                                     |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| Expo SDK 59                   | 베타(`latest` 는 58.1.4, 안정판은 2027-01 초 예정)                                       |
+| `eslint` 10                   | `eslint-config-expo@58` 의 `eslint-plugin-import`·`eslint-plugin-react` peer 가 9 까지   |
+| `typescript` 7                | Expo 가 SDK 58·59 모두 `~6.0.3` 고정                                                     |
+| `@bacons/apple-targets` 5.0.0 | SDK 55 의 `@expo/prebuild-config` 를 런타임 의존성으로 끌고 온다(0.0.14 결정, CHANGELOG) |
 
 `expo.install.exclude` 는 비어 있다. SDK 57 까지는 Expo 가 jest 29 를 기대해 `jest`·`@types/jest` 를
 빼 두었지만, SDK 58 의 `expo install --check` 는 jest 30 을 그대로 받는다.
