@@ -1,0 +1,4 @@
+{
+  "groups": [{ "layers": [{ "glass": false, "image-name": "image.png" }] }],
+  "supported-platforms": { "squares": "shared" }
+}
