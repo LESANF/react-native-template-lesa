@@ -418,7 +418,7 @@ gh pr create --base 0.0.2 && gh pr merge --merge --delete-branch
 
 # 2. 릴리즈할 준비가 되면 — 버전 브랜치의 마지막 커밋에서
 #    CHANGELOG 의 [Unreleased] 를 새 버전 절로 바꾸고(Added·Changed·Fixed·Docs)
-pnpm version 0.0.2 --no-git-tag-version   # package.json 만 바꾼다
+pnpm version 0.0.2 --no-git-tag-version --no-git-checks   # package.json 만 바꾼다. pnpm 12 는 트리가 깨끗하지 않으면 거부한다
 pnpm check-all
 git commit -am "chore(release): 0.0.2" && git push
 
